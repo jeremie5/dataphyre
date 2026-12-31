@@ -27,11 +27,11 @@ An application can then provide real sources:
 
 ```php
 return [
-	'exchange_rate_sources'=>['exchangerate.host', 'europa.eu'],
+	'exchange_rate_sources'=>['allratestoday.com', 'europa.eu'],
 	'exchange_rate_callbacks'=>[
-		'exchangerate.host'=>static function(string $source, string $base_currency): array|false {
+		'allratestoday.com'=>static function(string $source, string $base_currency): array|false {
 			$response=@file_get_contents(
-				'https://api.exchangerate.host/latest?base='.rawurlencode($base_currency)
+				'https://allratestoday.com/api/compat/exchangerate-host/latest?base='.rawurlencode($base_currency)
 			);
 			$data=json_decode((string)$response, true);
 			if(!is_array($data) || empty($data['rates'])){
